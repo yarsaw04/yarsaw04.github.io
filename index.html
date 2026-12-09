@@ -1,3 +1,6 @@
+
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,49 +16,57 @@
 </script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;color:#222}
-header,footer{background:#14213d;color:#fff;padding:20px;textalign:center}
+header,footer{background:#14213d;color:#fff;padding:20px;text-align:center}
 nav a{color:#fca311;margin:0 10px}
 section{padding:40px 20px;max-width:800px;margin:auto}
 .card{border:1px solid #ddd;border-radius:8px;padding:20px;margin:15px 0}
-button{background:#fca311;border:0;border-radius:6px;padding:10px
-18px;cursor:pointer}
-.banner{background:#e5e5e5;border-radius:8px;padding:50px;textalign:center}
+button{background:#fca311;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+.banner{background:#e5e5e5;border-radius:8px;padding:50px;text-align:center}
 .espacio{height:500px}
+.mensaje{display:block;margin-top:10px;color:#1b5e20;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
 <h1>TechStore Práctica</h1>
-<nav><a href="index.html">Inicio</a><a href="contacto.html">Contacto</a>
-</nav>
+<nav><a href="index.html">Inicio</a><a href="contacto.html">Contacto</a></nav>
 </header>
 <section>
-<!-- Parece un botón, pero no hace nada: sirve para generar "clics
-muertos" -->
+<!-- Parece un botón, pero no hace nada: sirve para generar "clics muertos" -->
 <div class="banner"><h2>OFERTA DE DICIEMBRE - CLIC AQUÍ</h2></div>
 </section>
 <section>
 <h2>Productos</h2>
 <div class="card"><h3>Laptop</h3><p>Equipo para estudiantes.</p>
-<button onclick="this.insertAdjacentText('afterend',' Laptop agregada
-al carrito. ')">Agregar al carrito</button></div>
+<button onclick="mostrarMensaje(this, 'Laptop agregada al carrito.')">Agregar al carrito</button></div>
 <div class="card"><h3>Audífonos</h3><p>Con micrófono incorporado.</p>
-<button onclick="this.insertAdjacentText('afterend',' Audífonos
-agregados al carrito. ')">Agregar al carrito</button></div>
+<button onclick="mostrarMensaje(this, 'Audífonos agregados al carrito.')">Agregar al carrito</button></div>
 <div class="card"><h3>Mouse</h3><p>Inalámbrico.</p>
-<!-- Botón sin acción: sirve para generar "clics de ira" -->
-<button>Comprar ahora</button></div>
+<!-- MEJORA: ahora el botón responde con un mensaje -->
+<button onclick="mostrarMensaje(this, 'Compra de práctica realizada. ¡Gracias! (Mensaje ficticio)')">Comprar ahora</button></div>
 </section>
 <div class="espacio"></div>
 <section>
 <h2>Promoción escondida</h2>
 <p>Si llegaste hasta aquí, el mapa de desplazamiento lo registrará.</p>
-<button onclick="this.insertAdjacentText('afterend',' Cupón: CLARITY10
-(ficticio). ')">Ver cupón</button>
+<button onclick="mostrarMensaje(this, 'Cupón: CLARITY10 (ficticio).')">Ver cupón</button>
 </section>
-<footer>Sitio académico de práctica. Usa Microsoft Clarity para analizar la
-navegación (clics, desplazamiento y grabaciones).<br>
+<footer>Sitio académico de práctica. Usa Microsoft Clarity para analizar la navegación (clics, desplazamiento y grabaciones).<br>
 Microsoft también recibe estos datos. No ingrese datos personales reales.
 </footer>
+ 
+<script>
+// Muestra un solo mensaje debajo del botón (no se repite si se pulsa varias veces)
+function mostrarMensaje(boton, texto) {
+  var mensaje = boton.nextElementSibling;
+  if (!mensaje || !mensaje.classList.contains('mensaje')) {
+    mensaje = document.createElement('span');
+    mensaje.className = 'mensaje';
+    mensaje.setAttribute('role', 'status');
+    boton.insertAdjacentElement('afterend', mensaje);
+  }
+  mensaje.textContent = texto;
+}
+</script>
 </body>
 </html>
